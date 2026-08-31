@@ -1,0 +1,90 @@
+source:
+  path: data/raw/S2_20172024_NTB_GLOID_v1.02.gpkg
+  expected_md5: 3646ea7aa3c9c61b0cd84a2c7e586692
+  table: s2_20172024_ntb_gloid_v1.02
+reproducibility:
+  seed: 7085
+  target_year: 2024
+  selection_validation_years: [2020, 2021, 2022]
+  frozen_calibration_year: 2023
+selection:
+  primary_minimum_area: 0.028
+model:
+  kernels: [matern32, rbf]
+  inducing_count: 256
+  ridge:
+    alpha: 1.0
+    fit_intercept: true
+    solver: cholesky
+    copy_X: true
+    positive: false
+  logistic:
+    C: 1.0
+    l1_ratio: 0.0
+    solver: newton-cholesky
+    fit_intercept: true
+    class_weight: null
+    dual: false
+    max_iter: 200
+    tol: 1.0e-8
+    warm_start: false
+    random_state: 7085
+  xgboost:
+    fixed:
+      booster: gbtree
+      objective: reg:squarederror
+      eval_metric: rmse
+      tree_method: hist
+      device: cpu
+      n_estimators_cap: 1500
+      min_child_weight: 5.0
+      subsample: 1.0
+      colsample_bytree: 1.0
+      reg_alpha: 0.0
+      reg_lambda: 10.0
+      gamma: 0.0
+      max_bin: 256
+      base_score: null
+      enable_categorical: false
+      n_jobs: 1
+      random_state: 7085
+      verbosity: 0
+    candidates:
+      - {id: d2_lr003, max_depth: 2, learning_rate: 0.03}
+      - {id: d2_lr008, max_depth: 2, learning_rate: 0.08}
+      - {id: d3_lr003, max_depth: 3, learning_rate: 0.03}
+      - {id: d3_lr008, max_depth: 3, learning_rate: 0.08}
+    early_stopping:
+      rounds: 50
+      min_delta: 1.0e-6
+      metric_name: rmse
+      data_name: validation_0
+uncertainty:
+  lake_cluster_bootstrap_replicates: 2000
+climate:
+  endpoint: https://archive-api.open-meteo.com/v1/archive
+  timezone: GMT
+  cell_selection: nearest
+  elevation: nan
+  start_date: 2016-12-01
+  end_date: 2023-11-30
+  batch_size: 25
+  temperature:
+    model: era5_land
+    daily_variables: [temperature_2m_mean]
+    cache_directory: data/raw/era5_land
+    resolution: 0.1
+  hydro:
+    model: era5
+    daily_variables: [precipitation_sum, snowfall_sum]
+    cache_directory: data/raw/era5
+    resolution: 0.25
+experiments:
+  feature_group_order: [history, history_physical, complete]
+  primary_gp_kernel: matern32
+  gp_kernel_ablation: rbf
+  regression_selection_metrics: [macro_proportional_mae, macro_proportional_rmse]
+  classification_selection_metrics: [macro_brier, macro_log_loss]
+  selection_tie_tolerance: 1.0e-12
+  inner_stopping_rule: latest_outer_training_target_year
+  final_iteration_rule: median_selection_fold_best_iteration_plus_one

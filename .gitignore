@@ -1,0 +1,66 @@
+# Workspace notes and documents
+/.agents/
+/.superpowers/
+/docs/
+/reports/
+/tmp/
+/MEMORY.md
+*.pdf
+
+# Data, results, and generated artifacts
+/data/
+/artifacts/
+/outputs/
+/output/
+/results/
+/models/
+/checkpoints/
+/tests/fixtures/
+*.csv
+*.parquet
+*.feather
+*.gpkg
+*.geojson
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.pt
+*.pth
+*.pkl
+*.pickle
+*.joblib
+*.part
+*.lock
+
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Packaging and editor residue
+build/
+dist/
+*.egg-info/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

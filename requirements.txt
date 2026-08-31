@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+torch
+gpytorch
+requests
+pyyaml
+matplotlib
+pytest
+pytest-cov
