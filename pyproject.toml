@@ -5,11 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "model-optimization-uncertainty-task-1"
 version = "0.1.0"
-description = "Task 1 glacial-lake model optimization and uncertainty pipeline"
+description = "Task 1 glacial-lake modelling and Task 2 fuzzy control and evolutionary optimisation"
 requires-python = ">=3.13"
 
 [project.scripts]
 aml-task1 = "task1.cli:main"
+aml-task2 = "task2.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

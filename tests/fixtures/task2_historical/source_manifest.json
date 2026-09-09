@@ -1,0 +1,17 @@
+{
+  "files": {
+    "configs/task2.yaml": "c867f41cc92cb64c2ac101ab02f7223a417251b45886f6444b356ba6d48a9a1e",
+    "src/task2/artifacts.py": "74cdd3641e5dbce0ae282a1700db640ed9d792882d37b26dd27881490b260563",
+    "src/task2/cec2005.py": "8878eb7fc186101cdd905dbe433b024f18e39a9a84ccad9afc76a4b9ad3e9f05",
+    "src/task2/cli.py": "705949684310d9c04ad5ef72a3d4967a5f5bee6cfd5dd060cd2e680a652279cb",
+    "src/task2/config.py": "199befcaad3e3273574f465319ef84cb10d01a659799ea9561ae41f9d5fd6d6b",
+    "src/task2/contracts.py": "3b66b82d6333038e6eb4476de10cee6d759497f77725b9d202e19a94a25cda69",
+    "src/task2/flc.py": "14e2f54024cf316dac7695de703daee22417f5c303c91010ebc2bda7fe00e29c",
+    "src/task2/flc_finalisation.py": "3436d8357ca5204f8e9949383d3303c3bb6dca84c13de68c3ec7d9fcb02912da",
+    "src/task2/flc_genome.py": "2ced34a5b2998d64f4c9045db4b88e8d9f59178acbfc2c3da765f797c02448a3",
+    "src/task2/flc_optimisation.py": "19935256a08f1c2409137310ea636e6c7c19b82f416c8bfeb42850575d478787",
+    "src/task2/genetic.py": "737979dea95309d6396ea7040e69bde83da336b86f58e344f1d58d231653f40f",
+    "src/task2/membership.py": "b7ea6c9acf498b3868680fc170a32eab74c9b39b58716349e9a33bbe68e08339",
+    "src/task2/reference_data.py": "251c30489c82b9f8848f7816d8d73b703bc182efc92c27619db3108bdb1d0890"
+  }
+}

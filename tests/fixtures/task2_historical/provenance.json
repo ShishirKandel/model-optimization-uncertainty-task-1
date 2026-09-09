@@ -1,0 +1,7 @@
+{
+  "original_archive_name": "pre-audit-source-ba71c3899b26cbc685a7.zip",
+  "original_archive_sha256": "710e17674da84c6db61a0e6cc2998e51487ef13698ba009b84e85907e45b51a0",
+  "optimisation_source_sha256": "456a01cdd9bd40808172fe376639fba9186e21c0ec5f6240a57d5ba2ef82169f",
+  "selection_manifest_sha256": "f33334ba153be8e6834828449ed84260a99c3b0e3f27d76d7c9f5186e02254d7",
+  "purpose": "Minimal historical source fixture for immutable finalisation identity tests; historical source is hashed, not imported."
+}

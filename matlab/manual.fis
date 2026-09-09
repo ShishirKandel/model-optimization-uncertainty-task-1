@@ -1,0 +1,59 @@
+[System]
+Name='manual'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=15
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid_trapz'
+
+[Input1]
+Name='error'
+Range=[-8 8]
+NumMFs=5
+MF1='room_much_too_hot':'trapmf',[-8 -8 -8 -3.5]
+MF2='room_warm':'trimf',[-8 -4 0]
+MF3='near_preferred':'trimf',[-3 0 3]
+MF4='room_cool':'trimf',[0 4 8]
+MF5='room_much_too_cold':'trapmf',[3.5 8 8 8]
+
+[Input2]
+Name='outdoor'
+Range=[-10 40]
+NumMFs=3
+MF1='cold':'trapmf',[-10 -10 -10 15]
+MF2='mild':'trimf',[-5 15 35]
+MF3='hot':'trapmf',[15 40 40 40]
+
+[Output1]
+Name='command'
+Range=[-100 100]
+NumMFs=7
+MF1='strong_cooling':'trapmf',[-100 -100 -100 -64]
+MF2='medium_cooling':'trimf',[-100.66670000000001 -66.666700000000006 -32.666700000000006]
+MF3='light_cooling':'trimf',[-67.333300000000008 -33.333300000000001 0.66669999999999874]
+MF4='off':'trimf',[-30 0 30]
+MF5='light_heating':'trimf',[-0.66669999999999874 33.333300000000001 67.333300000000008]
+MF6='medium_heating':'trimf',[32.666700000000006 66.666700000000006 100.66670000000001]
+MF7='strong_heating':'trapmf',[64 100 100 100]
+
+[Rules]
+1 1, 2 (1) : 1
+1 2, 1 (1) : 1
+1 3, 1 (1) : 1
+2 1, 3 (1) : 1
+2 2, 2 (1) : 1
+2 3, 2 (1) : 1
+3 1, 5 (1) : 1
+3 2, 4 (1) : 1
+3 3, 3 (1) : 1
+4 1, 6 (1) : 1
+4 2, 6 (1) : 1
+4 3, 5 (1) : 1
+5 1, 7 (1) : 1
+5 2, 7 (1) : 1
+5 3, 6 (1) : 1

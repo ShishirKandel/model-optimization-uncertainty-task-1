@@ -64,3 +64,26 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Public Task 2 source-only exceptions. Generated results stay ignored.
+!/tests/fixtures/
+/tests/fixtures/*
+!/tests/fixtures/task2_historical/
+!/matlab/data/*.csv
+!/reports/
+/reports/*
+!/reports/tools/
+/reports/tools/*
+!/reports/tools/run_task2_plant_consistent.py
+!/artifacts/
+/artifacts/*
+!/artifacts/task2-plant-consistent-20260907/
+/artifacts/task2-plant-consistent-20260907/*
+!/artifacts/task2-plant-consistent-20260907/d443510d58ae168b/
+/artifacts/task2-plant-consistent-20260907/d443510d58ae168b/*
+!/artifacts/task2-plant-consistent-20260907/d443510d58ae168b/preregistered_protocol.json
+*.zip
+*.tar.gz
+*.docx
+*.tex
+/matlab/results/

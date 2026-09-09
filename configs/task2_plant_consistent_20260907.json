@@ -1,0 +1,181 @@
+{
+  "architecture": {
+    "automatic_command": "clip(100*(preferred-outdoor)/(nominal_gain*nominal_tau) + F(clip(preferred-room),clip(outdoor)) - F(0,clip(outdoor)), -100, 100)",
+    "core_structure": "five error, three outdoor, seven output memberships; fifteen original rules; min/max; 201-point trapezoidal centroid",
+    "feedback_multiplier": 1.0,
+    "finite_domain_fallback": "clip only fuzzy-core input error/outdoor; feedforward uses actual finite preferred and outdoor values",
+    "manual_override": "valid finite scalar bypasses feedforward and feedback, clipped to output bounds; invalid supplied override returns zero",
+    "nominal_gain_c_per_hour": 4.0,
+    "nominal_tau_hours": 8.0,
+    "sensor_fault": "non-real or nonfinite preferred/room/outdoor returns zero before feedforward"
+  },
+  "arms": [
+    "Redesigned manual",
+    "Redesigned GA",
+    "Balance only"
+  ],
+  "criteria": {
+    "diagnostic_band_c": 0.5,
+    "final_absolute_error_c": 0.25,
+    "last_window_hours": 2.0,
+    "primary_success": "all four reserved nominal scenarios pass; all results reported regardless of pass",
+    "saturation_threshold_percent": 99.999999,
+    "scenario_pass": "absolute final error <=0.25 C AND every post-step sample in final two hours within0.5 C",
+    "units_note": "Bands are engineering diagnostics, not clinically validated comfort limits; command effort is not measured electrical energy."
+  },
+  "disclosures": [
+    "All scenarios are designed for an illustrative first-order simulated plant.",
+    "The supervisor changes the overall architecture for both compared fuzzy controllers.",
+    "No old GA, CEC, held-policy evaluation, code or results are replaced.",
+    "The additional experiment executes in Python; existing MATLAB parity applies to the original fuzzy geometry."
+  ],
+  "experiment_id": "plant-consistent-flc-20260907",
+  "ga": {
+    "crossover_eta": 15.0,
+    "crossover_probability": 0.9,
+    "elite_count": 2,
+    "generations": 40,
+    "genome_length": 30,
+    "mutation_eta": 20.0,
+    "mutation_probability": 0.03333333333333333,
+    "population_size": 24,
+    "seeds": [
+      70971,
+      70972,
+      70973
+    ],
+    "tournament_size": 3,
+    "training_genome_evaluations": 2712
+  },
+  "objective": {
+    "command_change_weight": 0.002,
+    "effort_weight": 0.05,
+    "formula": "mean_scenarios(tracking_RMSE_C + 2*last_hour_MAE_C) + 0.05*mean_abs_command/100 + 0.002*mean_abs_command_change",
+    "late_error_weight": 2.0,
+    "late_window_hours": 1.0
+  },
+  "purpose": "Prospective diagnostic of a new paired balance-supervised Mamdani architecture; not the original policy-imitation experiment.",
+  "reserved_nominal": [
+    {
+      "initial_room_c": 15,
+      "name": "reserved-cold",
+      "outdoor_c": 0,
+      "preferred_c": 22
+    },
+    {
+      "initial_room_c": 29,
+      "name": "reserved-hot",
+      "outdoor_c": 37,
+      "preferred_c": 22
+    },
+    {
+      "initial_room_c": 21,
+      "name": "reserved-preference",
+      "outdoor_c": 9,
+      "preferred_after_c": 24,
+      "preferred_c": 21,
+      "preferred_step_hour": 3
+    },
+    {
+      "initial_room_c": 22,
+      "name": "reserved-weather",
+      "outdoor_after_c": -2,
+      "outdoor_c": 15,
+      "outdoor_step_hour": 2.5,
+      "preferred_c": 22
+    }
+  ],
+  "reserved_stress": [
+    {
+      "gain_c_per_hour": 3.2,
+      "initial_room_c": 15,
+      "name": "stress-cold-gain-minus20",
+      "outdoor_c": 0,
+      "preferred_c": 22
+    },
+    {
+      "gain_c_per_hour": 3.2,
+      "initial_room_c": 29,
+      "name": "stress-hot-gain-minus20",
+      "outdoor_c": 37,
+      "preferred_c": 22
+    }
+  ],
+  "schema_version": 1,
+  "selection": {
+    "reserved_access": "reserved and mismatch trajectories are evaluated only after selected genome/source/protocol hashes are frozen",
+    "rule": "minimum validation objective among all generation-training-best checkpoints plus the untuned manual anchor; tie by seed then generation"
+  },
+  "simulation": {
+    "duration_hours": 8.0,
+    "gain_c_per_hour": 4.0,
+    "tau_hours": 8.0,
+    "time_step_minutes": 5.0
+  },
+  "training": [
+    {
+      "initial_room_c": 16,
+      "name": "train-cold",
+      "outdoor_c": 3,
+      "preferred_c": 22
+    },
+    {
+      "initial_room_c": 28,
+      "name": "train-hot",
+      "outdoor_c": 32,
+      "preferred_c": 23
+    },
+    {
+      "initial_room_c": 22,
+      "name": "train-equilibrium",
+      "outdoor_c": 12,
+      "preferred_c": 22
+    },
+    {
+      "initial_room_c": 21,
+      "name": "train-preference-rise",
+      "outdoor_c": 8,
+      "preferred_after_c": 23.5,
+      "preferred_c": 21,
+      "preferred_step_hour": 2
+    },
+    {
+      "initial_room_c": 25,
+      "name": "train-preference-fall",
+      "outdoor_c": 29,
+      "preferred_after_c": 22.5,
+      "preferred_c": 25,
+      "preferred_step_hour": 2
+    },
+    {
+      "initial_room_c": 22,
+      "name": "train-weather",
+      "outdoor_after_c": 4,
+      "outdoor_c": 12,
+      "outdoor_step_hour": 3,
+      "preferred_c": 22
+    }
+  ],
+  "validation": [
+    {
+      "initial_room_c": 17,
+      "name": "validation-cold",
+      "outdoor_c": 1,
+      "preferred_c": 23
+    },
+    {
+      "initial_room_c": 27,
+      "name": "validation-hot",
+      "outdoor_c": 35,
+      "preferred_c": 21.5
+    },
+    {
+      "initial_room_c": 21.5,
+      "name": "validation-preference",
+      "outdoor_c": 11,
+      "preferred_after_c": 23,
+      "preferred_c": 21.5,
+      "preferred_step_hour": 2.5
+    }
+  ]
+}

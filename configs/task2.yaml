@@ -1,0 +1,79 @@
+version: 1
+
+flc:
+  universes:
+    error: [-8.0, 8.0]
+    outdoor: [-10.0, 40.0]
+    output: [-100.0, 100.0]
+  sets:
+    error:
+      - {name: room_much_too_hot, centre: -8.0, width: 4.5, left_shoulder: true}
+      - {name: room_warm, centre: -4.0, width: 4.0}
+      - {name: near_preferred, centre: 0.0, width: 3.0}
+      - {name: room_cool, centre: 4.0, width: 4.0}
+      - {name: room_much_too_cold, centre: 8.0, width: 4.5, right_shoulder: true}
+    outdoor:
+      - {name: cold, centre: -10.0, width: 25.0, left_shoulder: true}
+      - {name: mild, centre: 15.0, width: 20.0}
+      - {name: hot, centre: 40.0, width: 25.0, right_shoulder: true}
+    output:
+      - {name: strong_cooling, centre: -100.0, width: 36.0, left_shoulder: true}
+      - {name: medium_cooling, centre: -66.6667, width: 34.0}
+      - {name: light_cooling, centre: -33.3333, width: 34.0}
+      - {name: 'off', centre: 0.0, width: 30.0}
+      - {name: light_heating, centre: 33.3333, width: 34.0}
+      - {name: medium_heating, centre: 66.6667, width: 34.0}
+      - {name: strong_heating, centre: 100.0, width: 36.0, right_shoulder: true}
+  rule_table:
+    - [1, 0, 0]
+    - [2, 1, 1]
+    - [4, 3, 2]
+    - [5, 5, 4]
+    - [6, 6, 5]
+  output_grid_points: 201
+
+diagnostics:
+  numerical_reference_points: 1001
+  coverage_grid_points: 1001
+  curvature_grid_points: 41
+  safety_grid_points: 101
+  minimum_error_slope: -2.0
+  maximum_outdoor_slope: 1.25
+
+simulation:
+  preferred_temperature: 22.0
+  time_step_minutes: 5.0
+  duration_hours: 4.0
+  thermal_time_constant_hours: 8.0
+  hvac_gain_celsius_per_hour: 4.0
+
+reference_data:
+  count: 1200
+  train_count: 720
+  validation_count: 240
+  test_count: 240
+  source_type: synthetic_expert_policy
+  policy_error_gain: 11.0
+  policy_outdoor_gain: 0.8
+
+ga:
+  population: 80
+  generations: 120
+  tournament_size: 3
+  crossover_probability: 0.9
+  crossover_distribution_index: 15.0
+  mutation_probability: 0.03333333333333333
+  mutation_distribution_index: 20.0
+  elite_count: 2
+
+cec:
+  functions: [f6, f9]
+  dimensions: [2, 10]
+  runs: 15
+  evaluations_per_dimension: 10000
+
+seeds:
+  lhs_stream: [7085, 0]
+  split_stream: [7085, 1]
+  flc_ga: [7085, 7086, 7087, 7088, 7089]
+  cec: [7085, 7086, 7087, 7088, 7089, 7090, 7091, 7092, 7093, 7094, 7095, 7096, 7097, 7098, 7099]

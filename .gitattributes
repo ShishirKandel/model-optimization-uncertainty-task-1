@@ -1,0 +1,9 @@
+* text=auto eol=lf
+# These inputs participate in exact source/data identity checks.
+src/task2/** -text
+tests/task2/** -text
+tests/fixtures/task2_historical/** -text
+configs/task2* -text
+matlab/** -text
+reports/tools/run_task2_plant_consistent.py -text
+artifacts/task2-plant-consistent-20260907/** -text

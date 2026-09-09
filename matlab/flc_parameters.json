@@ -1,0 +1,314 @@
+{
+  "manual": {
+    "error_universe": [
+      -8.0,
+      8.0
+    ],
+    "outdoor_universe": [
+      -10.0,
+      40.0
+    ],
+    "output_universe": [
+      -100.0,
+      100.0
+    ],
+    "error_sets": [
+      {
+        "name": "room_much_too_hot",
+        "centre": -8.0,
+        "width": 4.5,
+        "left_shoulder": true,
+        "right_shoulder": false
+      },
+      {
+        "name": "room_warm",
+        "centre": -4.0,
+        "width": 4.0,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "near_preferred",
+        "centre": 0.0,
+        "width": 3.0,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "room_cool",
+        "centre": 4.0,
+        "width": 4.0,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "room_much_too_cold",
+        "centre": 8.0,
+        "width": 4.5,
+        "left_shoulder": false,
+        "right_shoulder": true
+      }
+    ],
+    "outdoor_sets": [
+      {
+        "name": "cold",
+        "centre": -10.0,
+        "width": 25.0,
+        "left_shoulder": true,
+        "right_shoulder": false
+      },
+      {
+        "name": "mild",
+        "centre": 15.0,
+        "width": 20.0,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "hot",
+        "centre": 40.0,
+        "width": 25.0,
+        "left_shoulder": false,
+        "right_shoulder": true
+      }
+    ],
+    "output_sets": [
+      {
+        "name": "strong_cooling",
+        "centre": -100.0,
+        "width": 36.0,
+        "left_shoulder": true,
+        "right_shoulder": false
+      },
+      {
+        "name": "medium_cooling",
+        "centre": -66.6667,
+        "width": 34.0,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "light_cooling",
+        "centre": -33.3333,
+        "width": 34.0,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "off",
+        "centre": 0.0,
+        "width": 30.0,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "light_heating",
+        "centre": 33.3333,
+        "width": 34.0,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "medium_heating",
+        "centre": 66.6667,
+        "width": 34.0,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "strong_heating",
+        "centre": 100.0,
+        "width": 36.0,
+        "left_shoulder": false,
+        "right_shoulder": true
+      }
+    ],
+    "rule_table": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        4,
+        3,
+        2
+      ],
+      [
+        5,
+        5,
+        4
+      ],
+      [
+        6,
+        6,
+        5
+      ]
+    ],
+    "output_grid_points": 201
+  },
+  "optimised": {
+    "error_universe": [
+      -8.0,
+      8.0
+    ],
+    "outdoor_universe": [
+      -10.0,
+      40.0
+    ],
+    "output_universe": [
+      -100.0,
+      100.0
+    ],
+    "error_sets": [
+      {
+        "name": "room_much_too_hot",
+        "centre": -6.754236810431114,
+        "width": 5.214361617641176,
+        "left_shoulder": true,
+        "right_shoulder": false
+      },
+      {
+        "name": "room_warm",
+        "centre": -3.6312054815177484,
+        "width": 3.343119673185398,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "near_preferred",
+        "centre": -0.08896242560580314,
+        "width": 5.051199416536951,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "room_cool",
+        "centre": 3.4426856164233843,
+        "width": 3.3130906568697487,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "room_much_too_cold",
+        "centre": 5.929489498822459,
+        "width": 5.008696585857928,
+        "left_shoulder": false,
+        "right_shoulder": true
+      }
+    ],
+    "outdoor_sets": [
+      {
+        "name": "cold",
+        "centre": -7.9228178935288955,
+        "width": 33.511372745141664,
+        "left_shoulder": true,
+        "right_shoulder": false
+      },
+      {
+        "name": "mild",
+        "centre": 16.22764083702099,
+        "width": 21.62708647252987,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "hot",
+        "centre": 37.73614575194029,
+        "width": 27.89360767864772,
+        "left_shoulder": false,
+        "right_shoulder": true
+      }
+    ],
+    "output_sets": [
+      {
+        "name": "strong_cooling",
+        "centre": -96.99839461303664,
+        "width": 34.067773237325746,
+        "left_shoulder": true,
+        "right_shoulder": false
+      },
+      {
+        "name": "medium_cooling",
+        "centre": -58.456176176128906,
+        "width": 26.84467181473278,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "light_cooling",
+        "centre": -18.188527230825898,
+        "width": 36.73990202947,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "off",
+        "centre": 3.4539348513976904,
+        "width": 33.530490935718,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "light_heating",
+        "centre": 30.096848722057217,
+        "width": 31.3683777385182,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "medium_heating",
+        "centre": 67.64873849865481,
+        "width": 21.3677559881791,
+        "left_shoulder": false,
+        "right_shoulder": false
+      },
+      {
+        "name": "strong_heating",
+        "centre": 97.49423643769309,
+        "width": 20.56856059751642,
+        "left_shoulder": false,
+        "right_shoulder": true
+      }
+    ],
+    "rule_table": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        4,
+        3,
+        2
+      ],
+      [
+        5,
+        5,
+        4
+      ],
+      [
+        6,
+        6,
+        5
+      ]
+    ],
+    "output_grid_points": 201
+  },
+  "provenance": {
+    "selection_manifest_sha256": "f33334ba153be8e6834828449ed84260a99c3b0e3f27d76d7c9f5186e02254d7",
+    "selected_seed": 7088,
+    "selected_generation": 113,
+    "inference": "unchanged historical fuzzy core; wrapper revision separate"
+  }
+}
